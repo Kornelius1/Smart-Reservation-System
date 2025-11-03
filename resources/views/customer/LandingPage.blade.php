@@ -8,8 +8,6 @@
   <title>@yield('title', 'Landing Page')</title>
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.2/dist/full.min.css" rel="stylesheet" type="text/css" />
-  <script src="https://cdn.tailwindcss.com"></script>
   @vite(['resources/css/app.css', 'resources/css/component.css', 'resources/js/app.js'])
   {{-- @stack('styles') --}}
 </head>
@@ -20,7 +18,7 @@
   <div>
     <!-- HERO -->
     <section id="home" class="relative min-h-[83vh] flex items-center"
-      style="background-image: url('{{ asset('../images/cover.jpg') }}'); background-size:cover; background-position:top; background-repeat:no-repeat">
+      style="background-image: url('{{ asset('../images/cover.webp') }}'); background-size:cover; background-position:top; background-repeat:no-repeat">
       <div class="absolute inset-0 bg-black/35"></div>
       <div class="relative max-w-3xl px-20 py-20 text-white">
         <h1 class="text-4xl md:text-5xl font-serif font-semibold leading-tight mb-4">Momen Santai,<br />Meja Pasti Ada.
@@ -44,12 +42,13 @@
           </li>
         </ul>
       </div>
-      <div class="down">
-        <a class="scroll" href="#reservasi">
-          <img src="{{ asset('../images/arrow-green.png') }}" alt="a">
-        </a>
-      </div>
     </section>
+
+    <div class="relative z-10 -mt-5 flex justify-center">
+      <a class="scroll" href="#reservasi">
+        <img src="{{ asset('../images/arrow-green.svg') }}" alt="Scroll down" class="w-16 md:w-14 animate-bounce">
+      </a>
+    </div>
 
     <!-- CARA RESERVASI -->
     <section id="reservasi" class="py-14 bg-[#ffffff]">
@@ -75,7 +74,7 @@
             <p class="mt-6 text-sm leading-relaxed max-w-xs">
               <span class="bg-yellow-200 text-yellow-800 font-medium px-1 rounded-sm"> Pilih Meja/Ruangan</span>
               Favoritmu. Selanjutnya, kamu akan diarahkan ke halaman menu. Silahkan, </br> <span
-                class="bg-yellow-200 text-yellow-800 font-medium px-1 rounded-sm">pilih menu</span> 
+                class="bg-yellow-200 text-yellow-800 font-medium px-1 rounded-sm">pilih menu</span>
               kesukaanmu.
             </p>
           </div>
@@ -108,7 +107,7 @@
             👆Follow us on Instagram @homeycafe.pku <br />
         </div>
         <div>
-          <img src="{{ asset('../images/cover.jpg') }}" alt="Tampak depan Homey Cafe"
+          <img src="{{ asset('../images/cover.webp') }}" alt="Tampak depan Homey Cafe"
             class="rounded-lg shadow-md w-full object-cover">
         </div>
       </div>
