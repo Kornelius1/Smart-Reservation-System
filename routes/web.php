@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\XenditController;
 use App\Http\Controllers\Admin\TableController;
 use App\Http\Controllers\Admin\LaporanController;
-use App\Http\Controllers\Admin\ReservationController;
 use App\Http\Controllers\Customer\BayarController;
+use App\Http\Controllers\Admin\ReservationController;
 use App\Http\Controllers\Customer\DenahMejaController;
 use App\Http\Controllers\Customer\PesanMenuController;
 use App\Http\Controllers\Admin\ManajemenMenuController;
@@ -52,7 +52,7 @@ Route::get('/pesanmenu', [PesanMenuController::class, 'index'])->name('pesanmenu
 Route::controller(RescheduleController::class)->group(function () {
     Route::get('/reschedule', 'showForm')->name('reschedule.form');
     Route::get('/reschedule/find', 'findReservation')->name('reschedule.find');
-    Route::post('/reschedule/update', 'updateSchedule')->name('reschedule.update');
+    Route::patch('/reschedule/update', 'updateSchedule')->name('reschedule.update'); // <-- GANTI JADI PATCH
 });
 
 
@@ -121,20 +121,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/manajemen-menu/{id}', [ManajemenMenuController::class, 'destroy'])->name('menu.destroy');
 });
 
-// === ROUTES UNTUK Halaman Pembayaran  ===
-Route::post('/proses-pembayaran', [BayarController::class, 'processPayment'])
-     ->name('payment.process');
 
-// ==========================================================
-// BARU: Rute untuk Webhook Xendit
-// ==========================================================
-// Form dari 'pesanmenu' akan posting ke sini
+
 Route::match(['get', 'post'], '/konfirmasi-pesanan', [BayarController::class, 'show'])
      ->name('payment.show');
      
 Route::post('/xendit-webhook', [XenditController::class, 'handle'])
      ->name('xendit.webhook');
 
+// Doku Payment Gateway Route 
+Route::post('/reservasi/create-payment', [BayarController::class, 'processPayment'])->name('doku.createPayment');
 // ==========================================================
 // Rute Halaman Sukses
 // ==========================================================

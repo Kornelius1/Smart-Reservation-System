@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductImageSeeder extends Seeder
 {
-    public function run(): void
+public function run(): void
     {
         // 1. Tentukan path sumber dan tujuan
         $sourcePath = storage_path('app/seed-images');
